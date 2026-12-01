@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Koshik — Free Local-First Security AI Agent, Skill Pack, CLI &amp; MCP Server by Kamal Nayan
+    </title>
+    <meta
+      name="description"
+      content="Koshik is a 100% free, local-first defensive security AI skill pack, real-time CLI, native stdio MCP server, and Next.js command center by Kamal Nayan. Zero AI API keys and zero cloud uploads."
+    />
+    <meta
+      name="keywords"
+      content="Koshik, Kamal Nayan, security AI agent, MCP server, Antigravity skill, Claude Code security, Cursor rules, Opengrep, SAST, OWASP Top 10 2025, defensive cybersecurity, CLI scanner"
+    />
+    <meta name="author" content="Kamal Nayan" />
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://koshikkamalnayan-hot.github.io/koshik/"
+    />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://koshikkamalnayan-hot.github.io/koshik/"
+    />
+    <meta
+      property="og:title"
+      content="Koshik — Free Local-First Security AI Agent, Skill Pack, CLI &amp; MCP Server"
+    />
+    <meta
+      property="og:description"
+      content="100% free, zero-API-key defensive security platform for Antigravity, Claude Code, Cursor, Windsurf, VS Code Copilot, and Codex. Created by Kamal Nayan."
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Koshik — Free Local-First Security AI Agent, Skill Pack, CLI &amp; MCP Server"
+    />
+    <meta
+      name="twitter:description"
+      content="Real-time IDE guard, 6-engine SAST orchestrator, zero-dependency stdio MCP server, AI/MCP config auditor, closed-loop auto-fix, and visual Command Center. MIT License."
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Koshik",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "softwareVersion": "1.0.0",
+        "url": "https://koshikkamalnayan-hot.github.io/koshik/",
+        "codeRepository": "https://github.com/koshikkamalnayan-HOT/koshik",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {
+          "@type": "Person",
+          "name": "Kamal Nayan",
+          "url": "https://github.com/koshikkamalnayan-HOT"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "100% free, local-first defensive security AI skill pack, real-time CLI, native stdio MCP server, and visual Command Center with zero AI API keys required."
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg: #09090b;
+        --bg-elevated: #111114;
+        --bg-card: #141418;
+        --border: #27272a;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.12);
+        --accent-border: rgba(16, 185, 129, 0.35);
+        --sky: #38bdf8;
+        --amber: #f59e0b;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top center, rgba(16, 185, 129, 0.08), transparent 42%), var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      header.nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid var(--border);
+        background: rgba(9, 9, 11, 0.9);
+        backdrop-filter: blur(10px);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 13px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 14px;
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .hero {
+        padding: 72px 0 48px;
+        text-align: center;
+      }
+
+      .pill-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .pill.accent {
+        border-color: var(--accent-border);
+        background: var(--accent-soft);
+        color: #6ee7b7;
+      }
+
+      h1 {
+        margin: 0 auto 18px;
+        max-width: 840px;
+        font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+      }
+
+      .hero p.lead {
+        margin: 0 auto 28px;
+        max-width: 720px;
+        font-size: 1.1rem;
+        color: var(--muted);
+      }
+
+      .cta-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 20px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        transition: transform 0.12s ease, opacity 0.12s ease, border-color 0.12s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #052e16;
+      }
+
+      .btn-secondary {
+        background: var(--bg-elevated);
+        border-color: var(--border);
+        color: var(--text);
+      }
+
+      .btn-secondary:hover {
+        border-color: #52525b;
+      }
+
+      .install-box {
+        margin: 0 auto;
+        max-width: 820px;
+        text-align: left;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        padding: 16px 20px;
+      }
+
+      .install-label {
+        font-family: var(--mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #6ee7b7;
+        margin-bottom: 8px;
+      }
+
+      pre {
+        margin: 0;
+        overflow-x: auto;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.55;
+        color: #e4e4e7;
+      }
+
+      code {
+        font-family: var(--mono);
+      }
+
+      .ide-strip {
+        margin-top: 28px;
+        padding: 18px 20px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        text-align: center;
+      }
+
+      .ide-badge {
+        padding: 10px 8px;
+        border-radius: 10px;
+        border: 1px solid #27272a;
+        background: #0d0d11;
+      }
+
+      .ide-badge strong {
+        display: block;
+        font-size: 14px;
+        color: var(--text);
+      }
+
+      .ide-badge span {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      section {
+        padding: 46px 0;
+        border-top: 1px solid #18181b;
+      }
+
+      section h2 {
+        margin: 0 0 8px;
+        font-size: 1.7rem;
+        letter-spacing: -0.02em;
+      }
+
+      section .section-sub {
+        margin: 0 0 26px;
+        color: var(--muted);
+        max-width: 720px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        padding: 20px;
+      }
+
+      .card-num {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        border-radius: 6px;
+        padding: 2px 8px;
+        margin-bottom: 10px;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1.02rem;
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 760px;
+        font-size: 13.5px;
+      }
+
+      th,
+      td {
+        padding: 12px 14px;
+        border-bottom: 1px solid #202026;
+        text-align: center;
+      }
+
+      th:first-child,
+      td:first-child {
+        text-align: left;
+        font-weight: 500;
+      }
+
+      thead th {
+        background: #101014;
+        color: #d4d4d8;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: 0;
+        font-weight: 700;
+        background: rgba(16, 185, 129, 0.06);
+      }
+
+      .koshik-col {
+        background: rgba(16, 185, 129, 0.05);
+        color: #6ee7b7;
+        font-weight: 600;
+      }
+
+      .note {
+        margin-top: 12px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 18px;
+      }
+
+      .code-card {
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        padding: 18px;
+      }
+
+      .code-card h3 {
+        margin: 0 0 10px;
+        font-size: 0.95rem;
+        color: #e4e4e7;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 32px 0 48px;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark">K</span>
+          <span>Koshik</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#superpowers">Superpowers</a>
+          <a href="#benchmarks">Benchmark</a>
+          <a href="#quickstart">CLI &amp; MCP</a>
+          <a href="https://github.com/koshikkamalnayan-HOT/koshik">GitHub Repo</a>
+          <a href="https://github.com/koshikkamalnayan-HOT/koshik/releases/tag/v1.0.0">v1.0.0 Release</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <section class="hero" style="border-top: 0">
+        <div class="pill-row">
+          <span class="pill accent">100% Free &amp; Open Source (MIT)</span>
+          <span class="pill">Zero AI API Keys Required</span>
+          <span class="pill">100% Local-First Privacy</span>
+          <span class="pill">OWASP Top 10:2025</span>
+          <span class="pill">53/53 Tests Passing · 100/100 Self-Scan</span>
+        </div>
+
+        <h1>
+          Free, Local-First Defensive Security AI Skill Pack, CLI, MCP Server &amp; Command Center
+        </h1>
+
+        <p class="lead">
+          Created by <strong>Kamal Nayan</strong>. Protect repositories, AI coding assistants, and web apps with real-time edit guards, 6 deterministic scanner engines, 8 specialist security playbooks, closed-loop auto-fix, and a local visual dashboard — with zero cloud uploads.
+        </p>
+
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/koshikkamalnayan-HOT/koshik"
+          >
+            View on GitHub
+          </a>
+          <a class="btn btn-secondary" href="#quickstart">
+            30-Second Quick Start
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/koshikkamalnayan-HOT/koshik/releases/tag/v1.0.0"
+          >
+            Download v1.0.0
+          </a>
+        </div>
+
+        <div class="install-box">
+          <div class="install-label">1-Line Antigravity Install Prompt</div>
+          <pre><code>Install the Koshik defensive security skill from https://github.com/koshikkamalnayan-HOT/koshik/tree/main/skills/koshik into this workspace and enable Mode A parallel live review on every edited file.</code></pre>
+        </div>
+
+        <div class="ide-strip" aria-label="6 Supported AI IDEs">
+          <div class="ide-badge">
+            <strong>Antigravity</strong>
+            <span>.agents/skills/koshik/</span>
+          </div>
+          <div class="ide-badge">
+            <strong>Claude Code</strong>
+            <span>.claude/ + PostToolUse Hook</span>
+          </div>
+          <div class="ide-badge">
+            <strong>Cursor</strong>
+            <span>.cursor/rules/ + MCP</span>
+          </div>
+          <div class="ide-badge">
+            <strong>Windsurf</strong>
+            <span>.windsurf/rules/</span>
+          </div>
+          <div class="ide-badge">
+            <strong>VS Code Copilot</strong>
+            <span>copilot-instructions + MCP</span>
+          </div>
+          <div class="ide-badge">
+            <strong>Codex / CLI</strong>
+            <span>AGENTS.md + koshik bin</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="superpowers">
+        <h2>9 Core Security Superpowers</h2>
+        <p class="section-sub">
+          Built strictly for legal, permission-verified defensive auditing and human-approved remediation — zero offensive exploitation payloads.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-num">01 · LIVE GUARD</span>
+            <h3>Real-Time IDE Edit Blocker</h3>
+            <p>
+              <code>koshik guard</code> hooks into AI tool post-edit triggers (exits <code>2</code> on High/Critical hits), while <code>koshik watch</code> monitors saves with a 250ms debounce.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">02 · 6-ENGINE SAST</span>
+            <h3>Zero-Noise Multi-Scanner Orchestrator</h3>
+            <p>
+              Runs Koshik&apos;s zero-dependency auditor alongside shell-free <strong>Opengrep</strong>, <strong>Semgrep CE</strong>, <strong>Gitleaks</strong>, <strong>OSV-Scanner</strong>, and <strong>Trivy &ge; 0.70</strong> with SARIF deduplication.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">03 · NATIVE MCP</span>
+            <h3>Zero-Dependency Stdio MCP Server</h3>
+            <p>
+              <code>koshik mcp</code> exposes 5 non-mutating JSON-RPC 2.0 tools (<code>koshik_scan</code>, <code>koshik_scan_file</code>, <code>koshik_diff</code>, <code>koshik_fix_preview</code>, <code>koshik_tools</code>) locally over stdio.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">04 · AI &amp; MCP AUDIT</span>
+            <h3>AI Agent &amp; MCP Config Auditor</h3>
+            <p>
+              Flags invisible BiDi/Unicode Tag smuggling, hardcoded MCP env/header secrets (redacted), <code>curl | sh</code> pipes, unpinned <code>npx -y</code>, plaintext remote <code>http://</code> MCP URLs, and prompt-injection directives.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">05 · PLAYBOOKS</span>
+            <h3>8 Specialist Security Sub-Playbooks</h3>
+            <p>
+              Progressive references cover audit context, OWASP 2025, differential PR review, IDOR/TOCTOU/payment business logic, variant sweeps, AI/MCP security, false-positive gates, and safe fixes.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">06 · AUTO-FIX LOOP</span>
+            <h3>Closed-Loop Approval-Gated Fixer</h3>
+            <p>
+              <code>koshik fix</code> previews unified diffs cleanly (<code>--dry-run</code>), enforces <code>assertPatchApproved</code> before atomic writes, and immediately re-scans modified files to prove resolution.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">07 · URL POSTURE</span>
+            <h3>Ownership-Verified Passive URL Auditor</h3>
+            <p>
+              Verifies domain ownership (DNS TXT, <code>.well-known</code>, HTML meta) with DNS IP-pinning SSRF defense before auditing HTTPS headers, TLS, <code>Set-Cookie</code>, CORS, and HTML SRI.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">08 · ZERO NOISE</span>
+            <h3>.koshikignore &amp; Inline Suppressions</h3>
+            <p>
+              Supports workspace <code>.koshikignore</code> globs, <code>koshik-ignore-next-line</code> comments, and automatic test-fixture calibration (override via <code>--include-tests</code>).
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">09 · DASHBOARD</span>
+            <h3>Visual Command Center &amp; PDF/SARIF</h3>
+            <p>
+              Run <code>npm run dev</code> for <code>/dashboard</code> posture KPIs, score trends, live finding triage, read-only diff previews, and 1-click Markdown, SARIF 2.1.0, JSON, and Print-to-PDF reports.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="benchmarks">
+        <h2>Head-to-Head Benchmark Comparison</h2>
+        <p class="section-sub">
+          Evaluated against leading open-source security skills, PR reviewers, and scanner orchestrators across local privacy, zero-key operation, IDE interoperability, and remediation loops.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="koshik-col">Koshik</th>
+                <th>trailofbits/skills</th>
+                <th>opengrep / semgrep-guardian</th>
+                <th>anthropics/claude-code-security-review</th>
+                <th>basitalisandhu/agent-security-skills</th>
+                <th>The-PR-Agent/pr-agent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>100% Free &amp; Zero API Key Required</td>
+                <td class="koshik-col">Yes</td>
+                <td>Yes</td>
+                <td>CLI only</td>
+                <td>No (API key)</td>
+                <td>Yes</td>
+                <td>No (API key)</td>
+              </tr>
+              <tr>
+                <td>100% Local Privacy (Zero Cloud Upload)</td>
+                <td class="koshik-col">Yes</td>
+                <td>Yes</td>
+                <td>Yes (CLI)</td>
+                <td>No</td>
+                <td>Yes</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Native Local Stdio MCP Server</td>
+                <td class="koshik-col">Yes</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Real-Time Post-Edit Guard + Watch</td>
+                <td class="koshik-col">Yes</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Universal 6-IDE Installer</td>
+                <td class="koshik-col">Yes</td>
+                <td>Skills only</td>
+                <td>No</td>
+                <td>Claude/GH only</td>
+                <td>Partial</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>AI Agent &amp; MCP Config Auditor</td>
+                <td class="koshik-col">Yes</td>
+                <td>Audit skills</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Closed-Loop Approval-Gated Auto-Fix</td>
+                <td class="koshik-col">Yes</td>
+                <td>No</td>
+                <td>No</td>
+                <td>Suggestions only</td>
+                <td>No</td>
+                <td>PR comments</td>
+              </tr>
+              <tr>
+                <td>Passive Ownership-Verified URL/TLS Audit</td>
+                <td class="koshik-col">Yes</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Visual Command Center + PDF/SARIF Export</td>
+                <td class="koshik-col">Yes</td>
+                <td>No</td>
+                <td>No / Partial</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Defensive &amp; Workflow Score (100-pt Rubric)</td>
+                <td class="koshik-col">96 / 100</td>
+                <td>68 / 100</td>
+                <td>64 / 100</td>
+                <td>62 / 100</td>
+                <td>55 / 100</td>
+                <td>58 / 100</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Scores reflect Koshik&apos;s transparent 100-point defensive capability and local developer-workflow rubric (zero-key local execution, multi-engine determinism, MCP/IDE support, AI config defense, closed-loop patching, passive posture verification, and reporting).
+        </p>
+      </section>
+
+      <section id="quickstart">
+        <h2>CLI, Universal IDE Installer &amp; MCP Cheatsheet</h2>
+        <p class="section-sub">
+          Requires Node.js &ge; 22.18 (Node 24+ recommended) and Git. Zero paid services or LLM API keys required.
+        </p>
+
+        <div class="grid-2">
+          <div class="code-card">
+            <h3>Install Everywhere in 1 Command</h3>
+            <pre><code>git clone https://github.com/koshikkamalnayan-HOT/koshik.git
+cd koshik &amp;&amp; npm install
+
+# Preview integrations across all 6 AI IDEs:
+npm run koshik:init -- --target all --dry-run
+
+# Install skills, MCP configs &amp; rules into any repo:
+node ./bin/koshik.mjs init --target all --dir /path/to/repo</code></pre>
+          </div>
+
+          <div class="code-card">
+            <h3>Scan, Watch, Fix &amp; Command Center</h3>
+            <pre><code>npm run koshik:tools
+npm run koshik:scan -- . --format table
+npm run koshik:scan -- . --save
+npm run koshik:fix -- . --dry-run
+npm run koshik:guard -- --file src/app/page.tsx --fail-on high
+npm run koshik:watch -- .
+npm run koshik:mcp
+npm run dev   # http://localhost:3000/dashboard</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>
+          <strong>Koshik v1.0.0</strong> &middot; MIT License &middot; Copyright &copy; 2026 <strong>Kamal Nayan</strong>
+        </div>
+        <div class="nav-links">
+          <a href="https://github.com/koshikkamalnayan-HOT/koshik">GitHub Repository</a>
+          <a href="https://github.com/koshikkamalnayan-HOT/koshik/blob/main/KOSHIK_ARCHITECTURE.md">Architecture</a>
+          <a href="https://github.com/koshikkamalnayan-HOT/koshik/blob/main/LICENSE">MIT License</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
