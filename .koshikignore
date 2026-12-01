@@ -1,0 +1,6 @@
+# Koshik ignore patterns (gitignore-style globs & directory prefixes)
+# Generated reports and local CI SARIF outputs
+SECURITY-AUDIT-*.md
+koshik-results.sarif
+*.sarif.json
+coverage/

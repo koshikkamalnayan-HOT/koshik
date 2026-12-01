@@ -1,0 +1,39 @@
+name: Koshik Defensive Security Audit
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  koshik-audit:
+    name: Static Code, Secrets & RLS Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Koshik Defensive Scan (SARIF 2.1.0)
+        run: node ./bin/koshik.mjs scan . --format sarif --out koshik-results.sarif --fail-on high
+
+      - name: Upload SARIF report to GitHub Code Scanning
+        if: always() && hashFiles('koshik-results.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: koshik-results.sarif
+          category: koshik-defensive-audit

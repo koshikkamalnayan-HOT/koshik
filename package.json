@@ -1,0 +1,64 @@
+{
+  "name": "koshik",
+  "version": "0.1.0",
+  "description": "100% Free, local-first Defensive Security AI Skill Pack, Real-Time CLI, Native MCP Server & Command Center for Antigravity, Cursor, Claude Code, Windsurf, Copilot & Codex.",
+  "license": "MIT",
+  "author": "Kamal Nayan",
+  "homepage": "https://github.com/koshikkamalnayan-HOT/koshik#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/koshikkamalnayan-HOT/koshik.git"
+  },
+  "bugs": {
+    "url": "https://github.com/koshikkamalnayan-HOT/koshik/issues"
+  },
+  "keywords": [
+    "security",
+    "devsecops",
+    "mcp-server",
+    "ai-agent",
+    "antigravity",
+    "claude-code",
+    "cursor",
+    "sast",
+    "opengrep",
+    "owasp",
+    "code-review"
+  ],
+  "private": true,
+  "bin": {
+    "koshik": "./bin/koshik.mjs"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import ./tests/register-ts.mjs --test tests/*.test.ts",
+    "koshik:scan": "node ./bin/koshik.mjs scan",
+    "koshik:fix": "node ./bin/koshik.mjs fix",
+    "koshik:guard": "node ./bin/koshik.mjs guard",
+    "koshik:init": "node ./bin/koshik.mjs init",
+    "koshik:mcp": "node ./bin/koshik.mjs mcp",
+    "koshik:watch": "node ./bin/koshik.mjs watch",
+    "koshik:diff": "node ./bin/koshik.mjs diff",
+    "koshik:tools": "node ./bin/koshik.mjs tools",
+    "koshik:hook": "node ./scripts/install-hook.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

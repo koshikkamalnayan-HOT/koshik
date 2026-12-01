@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "koshik": {
+      "command": "npx",
+      "args": ["-y", "koshik@0.1.0", "mcp"]
+    }
+  }
+}
